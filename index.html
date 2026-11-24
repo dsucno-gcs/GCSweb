@@ -28,7 +28,7 @@
   <!-- ===== SEO principal ===== -->
   <title>GrupoCESA · Telefonía IP, Omnicanalidad y VoiceBot con IA para empresas en Argentina</title>
   <meta name="description"
-    content="GrupoCESA: telefonía IP, omnicanalidad, chatbots con IA y VoiceBot para empresas en Argentina y LATAM. Implementación, integración y soporte local. +160 clientes.">
+    content="GrupoCESA: telefonía IP, omnicanalidad, chatbots con IA y VoiceBot para empresas en Argentina, Perú y Chile. Implementación, integración y soporte 24/7. +160 clientes.">
   <meta name="keywords"
     content="telefonía IP, omnicanalidad, contact center, chatbots, VoiceBot Argentina, Yeastar, comunicaciones unificadas">
   <meta name="author" content="GrupoCESA">
@@ -44,7 +44,7 @@
   <meta property="og:title"
     content="GrupoCESA · Telefonía IP, Omnicanalidad y VoiceBot con IA para empresas en Argentina">
   <meta property="og:description"
-    content="GrupoCESA: telefonía IP, omnicanalidad, chatbots con IA y VoiceBot para empresas en Argentina y LATAM. Implementación, integración y soporte local. +160 clientes.">
+    content="GrupoCESA: telefonía IP, omnicanalidad, chatbots con IA y VoiceBot para empresas en Argentina, Perú y Chile. Implementación, integración y soporte 24/7. +160 clientes.">
   <meta property="og:url" content="https://www.grupocesa.net/">
   <meta property="og:image" content="https://www.grupocesa.net/og-cover.jpg">
   <meta property="og:image:width" content="1200">
@@ -55,7 +55,7 @@
   <meta name="twitter:title"
     content="GrupoCESA · Telefonía IP, Omnicanalidad y VoiceBot con IA para empresas en Argentina">
   <meta name="twitter:description"
-    content="GrupoCESA: telefonía IP, omnicanalidad, chatbots con IA y VoiceBot para empresas en Argentina y LATAM. Implementación, integración y soporte local. +160 clientes.">
+    content="GrupoCESA: telefonía IP, omnicanalidad, chatbots con IA y VoiceBot para empresas en Argentina, Perú y Chile. Implementación, integración y soporte 24/7. +160 clientes.">
   <meta name="twitter:image" content="https://www.grupocesa.net/og-cover.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,6 +64,18 @@
     href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/motion.css">
+  <script>
+    /* Activa las animaciones solo si hay IntersectionObserver y no se pidió menos movimiento.
+       Si motion.js no llega a cargar, a los 4 s se desactivan para no dejar contenido oculto. */
+    (function () {
+      var d = document.documentElement;
+      if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        d.classList.add('js-motion');
+        setTimeout(function () { if (!window.__motionReady) d.classList.remove('js-motion'); }, 4000);
+      }
+    })();
+  </script>
 
   <!-- ===== Datos estructurados (Schema.org) — clave para SEO + IA/AEO ===== -->
   <script type="application/ld+json">
@@ -75,9 +87,9 @@
       "@id": "https://www.grupocesa.net/#organization",
       "name": "GrupoCESA",
       "url": "https://www.grupocesa.net/",
-      "description": "Empresa argentina de comunicaciones unificadas e inteligencia artificial conversacional: voicebot, agentes de IA, omnicanalidad, telefonía IP y contact center. Operamos en Argentina, Chile, Bolivia, Perú, USA y resto de LATAM.",
+      "description": "Empresa argentina de comunicaciones unificadas e inteligencia artificial conversacional: voicebot, agentes de IA, omnicanalidad, telefonía IP y contact center. Operamos en Argentina, Perú y Chile.",
       "slogan": "Comunicaciones unificadas, conversaciones inteligentes",
-      "areaServed": ["AR", "CL", "BO", "PE", "US", "LATAM"],
+      "areaServed": ["AR", "PE", "CL"],
       "knowsAbout": ["Voicebot", "Agentes de IA", "IA generativa", "Omnicanalidad", "Telefonía IP", "Contact Center", "Chatbots"],
       "award": ["Diamond Partner Yeastar", "Partner TotalChat", "Partner Hibot"],
       "logo": "https://www.grupocesa.net/assets/grupocesa-logo.jpg",
@@ -132,7 +144,7 @@
       "name": "VoiceBot con IA",
       "serviceType": "Voicebot y agentes de IA conversacional",
       "provider": { "@id": "https://www.grupocesa.net/#organization" },
-      "areaServed": ["AR", "CL", "LATAM"],
+      "areaServed": ["AR", "PE", "CL"],
       "description": "Voicebot impulsado por IA generativa que atiende llamadas con voz natural, resuelve gestiones completas y se integra con tu CRM, ERP y telefonía. Adaptable a retail, salud, fintech, seguros, telco y cobranzas.",
       "audience": { "@type": "BusinessAudience", "audienceType": "Empresas" }
     },
@@ -144,7 +156,7 @@
           "name": "¿En qué países operan?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Operamos en Argentina, Chile, Bolivia, Perú, USA y resto de LATAM, con soporte técnico local en cada implementación."
+            "text": "Operamos en Argentina, Perú y Chile. En todos los casos el soporte es 24/7 y lo brinda nuestro equipo en Argentina, acompañando cada implementación."
           }
         },
         {
@@ -160,7 +172,7 @@
           "name": "¿Incluye soporte post-implementación?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. Todos nuestros clientes cuentan con soporte local en Argentina. No trabajamos con soporte offshore ni tercerizado."
+            "text": "Sí. El soporte es 24/7 para todas las soluciones y lo brinda nuestro equipo en Argentina, con atención a clientes de todos los países donde operamos. No trabajamos con soporte offshore ni tercerizado."
           }
         },
         {
@@ -168,7 +180,7 @@
           "name": "¿Cuánto tarda una implementación típica?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Depende de la solución: entre 2 y 6 semanas para Telefonía IP y Contact Center, y entre 30 y 75 días hábiles para Omnicanalidad y VoiceBot según la complejidad de las integraciones. Te damos un plazo exacto después del relevamiento inicial."
+            "text": "Depende de la solución: entre 2 y 6 semanas para Telefonía IP y Contact Center, y entre 6 y 15 semanas para Omnicanalidad y VoiceBot según la complejidad de las integraciones. Te damos un plazo exacto después del relevamiento inicial."
           }
         }
       ]
@@ -208,7 +220,6 @@
       </a>
       <div class="nav-right" style="display: flex; align-items: center; gap: 32px;">
         <nav class="nav-links" aria-label="Principal">
-          <a href="#top">Inicio</a>
           <div class="nav-dropdown">
             <a href="#soluciones" class="nav-dropbtn">Soluciones <svg viewBox="0 0 24 24" width="16" height="16"
                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -260,7 +271,7 @@
               <span class="z"><img src="assets/logos/ICBA-logo.png" alt=""></span>
               <span class="z"><img src="assets/logos/mas_vida_logo.png" alt=""></span>
             </div>
-            <p><b>+160 clientes</b> en Argentina y LATAM</p>
+            <p><b>+160 clientes</b> en Argentina, Perú y Chile</p>
           </div>
         </div>
 
@@ -352,7 +363,6 @@
             <button type="button" class="dot" aria-label="Escena 4: Métricas"></button>
             <button type="button" class="omni-pause" aria-label="Pausar la rotación"><svg class="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
           </div>
-          <p class="px-note">Vista ilustrativa de la plataforma</p>
         </div>
       </div>
     </section>
@@ -361,22 +371,10 @@
     <section class="stats-band" aria-label="GrupoCESA en cifras">
       <div class="wrap">
         <div class="stats-grid">
-          <div><b>+160</b><span>clientes activos</span></div>
-          <div><b>25</b><span>años de trayectoria</span></div>
-          <div><b>AR&middot;CL</b><span>Argentina, Chile y LATAM</span></div>
-          <div><b>24/7</b><span>soporte local</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ LOGOS ============ -->
-    <section class="logos">
-      <div class="wrap">
-        <p class="label">Marcas líderes de salud, banca, gobierno e industria confían en GrupoCESA</p>
-        <div class="marquee">
-          <div class="marquee-track" id="logoTrack">
-            <!-- placeholders genéricos (reemplazables por logos reales) -->
-          </div>
+          <div><b data-count-to="160" data-prefix="+">+160</b><span>clientes activos</span></div>
+          <div><b data-count-to="25">25</b><span>años de trayectoria</span></div>
+          <div><b>3 países</b><span>Argentina, Perú y Chile</span></div>
+          <div><b>24/7</b><span>soporte técnico</span></div>
         </div>
       </div>
     </section>
@@ -409,11 +407,11 @@
                   stroke-linecap="round" stroke-linejoin="round" />
               </svg></div>
             <h3>Telefonía IP</h3>
-            <p>Infraestructura de voz robusta, escalable y con soporte local. &#9670; Diamond Partner Yeastar.</p>
+            <p>Infraestructura de voz robusta, escalable y con soporte 24/7. &#9670; Diamond Partner Yeastar.</p>
             <ul>
               <li>Troncales SIP y conmutador en la nube</li>
               <li>Diamond Partner Yeastar</li>
-              <li>Soporte local en Argentina</li>
+              <li>Soporte 24/7 en Argentina</li>
             </ul>
             <span class="tag">Infraestructura confiable →</span>
           </a>
@@ -458,7 +456,7 @@
         <div class="plat-visual" aria-hidden="true">
           <div class="plat-chip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg>
-            Soporte local en Argentina
+            Soporte 24/7 en Argentina
           </div>
           <div class="plat-card">
             <div class="plat-top">
@@ -481,13 +479,12 @@
               </div>
             </div>
           </div>
-          <p class="px-note">Vista ilustrativa de la plataforma</p>
         </div>
         <div class="plat-copy">
           <span class="eyebrow">Tecnología</span>
           <h2>Potente por dentro. Simple por fuera.</h2>
-          <p>Una plataforma pensada para que tu equipo opere sin fricción, con integración a tus sistemas y soporte
-            local en cada implementación.</p>
+          <p>Una plataforma pensada para que tu equipo opere sin fricción, con integración a tus sistemas y acompañamiento
+            de nuestro equipo en Argentina en cada implementación.</p>
           <ul class="plat-list">
             <li>
               <span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V3M15 7V3M6 7h12v4a6 6 0 0 1-12 0V7zM12 17v4"/></svg></span>
@@ -499,7 +496,7 @@
             </li>
             <li>
               <span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg></span>
-              <div><b>Acompañamiento real</b><span>Equipo local en Argentina, sin soporte offshore ni tercerizado.</span></div>
+              <div><b>Acompañamiento real</b><span>Equipo en Argentina, 24/7, sin soporte offshore ni tercerizado.</span></div>
             </li>
           </ul>
         </div>
@@ -552,7 +549,6 @@
                 <p class="t user">Sí, confirmalo.</p>
                 <p class="t bot">Listo, quedó confirmado. ¿Necesitás algo más?</p>
               </div>
-              <p class="px-note">Ejemplo ilustrativo</p>
             </div>
           </div>
         </div>
@@ -567,6 +563,9 @@
           <p>Adaptamos la misma plataforma a la operación de cada rubro. Estos son algunos de los sectores donde ya
             trabajamos.</p>
         </div>
+        <div class="sec-media is-wide" role="img" aria-label="Video ilustrativo: vista aérea de una ciudad con hospitales, bancos y edificios públicos">
+          <video data-src="assets/video/ia-sectores.mp4" poster="assets/video/ia-sectores.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </div>
         <div class="vert-grid" id="vertGrid"><!-- inyectado por JS --></div>
       </div>
     </section>
@@ -580,6 +579,9 @@
           <p>Somos partners certificados de las plataformas líderes en telefonía IP y mensajería conversacional. Eso
             significa implementaciones certificadas, soporte directo del fabricante y acceso temprano a nuevas
             capacidades.</p>
+        </div>
+        <div class="sec-media is-wide" role="img" aria-label="Video ilustrativo: equipamiento de red y telefonía IP">
+          <video data-src="assets/video/ia-alianzas.mp4" poster="assets/video/ia-alianzas.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         </div>
         <div class="partner-grid">
           <article class="partner-card">
@@ -639,7 +641,7 @@
           </div>
           <div class="step reveal"><span class="num">05</span><span class="line"></span>
             <h4>Despliegue y soporte</h4>
-            <p>Salimos a producción y acompañamos la operación con soporte local.</p>
+            <p>Salimos a producción y acompañamos la operación con soporte 24/7.</p>
           </div>
         </div>
       </div>
@@ -655,6 +657,9 @@
           <p>El vínculo hoy demanda una comunicación ágil y eficaz, que se traduzca en una experiencia positiva de
             marca: fluida, sin fricciones, donde todos los puntos de contacto parezcan uno solo. <strong>Comunicaciones
               unificadas al servicio de la satisfacción del consumidor.</strong></p>
+        </div>
+        <div class="sec-media is-wide" role="img" aria-label="Video ilustrativo: equipo de trabajo reunido en una oficina">
+          <video data-src="assets/video/ia-nosotros.mp4" poster="assets/video/ia-nosotros.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         </div>
         <div class="mv">
           <div class="mv-card reveal">
@@ -691,7 +696,7 @@
         <div class="sec-head center">
           <span class="eyebrow">Nuestros clientes</span>
           <h2>Empresas que ya operan con nosotros.</h2>
-          <p>Salud, banca, gobierno, seguros e industria, en Argentina y la región.</p>
+          <p>Salud, banca, gobierno, seguros e industria en Argentina, Perú y Chile.</p>
         </div>
         <div class="clientes-panel reveal">
           <div class="logos-grid">
@@ -757,6 +762,7 @@
               <span class="cs-industry">Infraestructura vial · Peajes</span>
               <span class="cs-size">Autopistas del Sol / del Oeste</span>
             </div>
+            <div class="cs-vis cs-chat" aria-hidden="true"><p class="m m1 u">¿Cuánto cuesta el telepase?</p><p class="m m2 b">Te lo cuento al instante.</p></div>
             <h3>Atención unificada para consultas de usuarios viales</h3>
             <div class="cs-block"><b>Problema</b>
               <p>Consultas de usuarios sobre tarifas, infracciones y trámites de telepase llegaban por múltiples
@@ -766,9 +772,6 @@
               <p>Plataforma de <strong>Omnicanalidad</strong> con chatbot de IA que atiende WhatsApp y web desde una
                 sola bandeja, derivando a un agente cuando hace falta.</p>
             </div>
-            <div class="cs-block cs-quote"><b>Testimonio</b>
-              <p>«Unificamos la atención de consultas viales sin perder ninguna en el camino.»</p>
-            </div>
           </article>
 
           <article class="case-study reveal">
@@ -776,6 +779,7 @@
               <span class="cs-industry">Salud · Instituto médico</span>
               <span class="cs-size">ICBA</span>
             </div>
+            <div class="cs-vis cs-chat" aria-hidden="true"><p class="m m1 u">Necesito reprogramar mi turno.</p><p class="m m2 b">Listo, te ofrezco el jueves 10:30.</p></div>
             <h3>Chatbot de atención para turnos y consultas</h3>
             <div class="cs-block"><b>Problema</b>
               <p>El equipo administrativo no daba abasto respondiendo consultas de turnos y estudios por WhatsApp en
@@ -785,9 +789,6 @@
               <p>Chatbot con <strong>IA generativa</strong> integrado a WhatsApp Business, que deriva a un agente
                 humano las consultas más complejas.</p>
             </div>
-            <div class="cs-block cs-quote"><b>Testimonio</b>
-              <p>«Los pacientes reciben respuesta al instante, incluso fuera de horario de atención.»</p>
-            </div>
           </article>
 
           <article class="case-study reveal">
@@ -795,6 +796,7 @@
               <span class="cs-industry">Salud · Institución médica</span>
               <span class="cs-size">Fundación Favaloro</span>
             </div>
+            <div class="cs-vis cs-net" aria-hidden="true"><svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid meet" role="presentation"><line x1="150" y1="66" x2="62" y2="22"/><line x1="150" y1="66" x2="238" y2="22"/><line x1="150" y1="66" x2="60" y2="110"/><line x1="150" y1="66" x2="238" y2="110"/><rect class="core" x="110" y="52" width="80" height="28" rx="14"/><text class="ht" x="150" y="70.5">Central IP</text><rect class="chip c1" x="20" y="11" width="84" height="22" rx="11"/><text class="ct" x="62" y="26">Consultorios</text><rect class="chip c2" x="196" y="11" width="84" height="22" rx="11"/><text class="ct" x="238" y="26">Guardia</text><rect class="chip c3" x="10" y="99" width="100" height="22" rx="11"/><text class="ct" x="60" y="114">Administración</text><rect class="chip c4" x="196" y="99" width="84" height="22" rx="11"/><text class="ct" x="238" y="114">Turnos</text><circle class="dot d1" cx="238" cy="22" r="5"/><circle class="dot d2" cx="60" cy="110" r="5"/></svg></div>
             <h3>Telefonía unificada entre sedes médicas</h3>
             <div class="cs-block"><b>Problema</b>
               <p>Coordinar consultorios, guardia y administración con sistemas telefónicos distintos dificultaba
@@ -804,9 +806,6 @@
               <p>Central de <strong>Telefonía IP</strong> unificada con troncales SIP redundantes e integración con
                 el sistema de turnos, derivando cada llamada al área correcta.</p>
             </div>
-            <div class="cs-block cs-quote"><b>Testimonio</b>
-              <p>«La atención telefónica dejó de ser un cuello de botella entre sedes.»</p>
-            </div>
           </article>
 
           <article class="case-study reveal">
@@ -814,6 +813,7 @@
               <span class="cs-industry">Emergencias médicas · Servicio de ambulancias</span>
               <span class="cs-size">+VIDA</span>
             </div>
+            <div class="cs-vis cs-dash" aria-hidden="true"><span class="live"></span><div class="bars"><i style="--h:40%;--d:0.00s"></i><i style="--h:62%;--d:0.35s"></i><i style="--h:48%;--d:0.70s"></i><i style="--h:78%;--d:1.05s"></i><i style="--h:55%;--d:1.40s"></i><i style="--h:90%;--d:1.75s"></i><i style="--h:66%;--d:2.10s"></i><i style="--h:82%;--d:2.45s"></i></div></div>
             <h3>Visibilidad en tiempo real para la central de despacho</h3>
             <div class="cs-block"><b>Problema</b>
               <p>Los despachadores coordinaban los móviles y las llamadas de emergencia sin un panel que mostrara en
@@ -823,10 +823,6 @@
               <p><strong>Contact Center</strong> en la nube con wallboard en vivo para ver llamadas en curso y
                 disponibilidad de cada puesto de despacho, más grabación para auditar los protocolos de atención.</p>
             </div>
-            <div class="cs-block cs-quote"><b>Testimonio</b>
-              <p>«El equipo de despacho ve de un vistazo qué está pasando en la central, algo crítico cuando cada
-                segundo cuenta.»</p>
-            </div>
           </article>
 
           <article class="case-study reveal">
@@ -834,6 +830,7 @@
               <span class="cs-industry">Sector público · Justicia</span>
               <span class="cs-size">Consejo de la Magistratura</span>
             </div>
+            <div class="cs-vis cs-voice" aria-hidden="true"><div class="wavebars"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i></div></div>
             <h3>VoiceBot para gestión de trámites</h3>
             <div class="cs-block"><b>Problema</b>
               <p>Los canales de atención telefónica no daban abasto con el volumen de consultas sobre el estado de
@@ -843,10 +840,6 @@
               <p><strong>VoiceBot con IA</strong> para responder consultas frecuentes y derivar los casos complejos a
                 un agente humano.</p>
             </div>
-            <div class="cs-block cs-quote"><b>Testimonio</b>
-              <p>«El VoiceBot resuelve las consultas más frecuentes y libera a nuestro equipo para los casos que
-                realmente lo necesitan.»</p>
-            </div>
           </article>
 
           <article class="case-study reveal">
@@ -854,6 +847,7 @@
               <span class="cs-industry">Seguros</span>
               <span class="cs-size">Nación Seguros</span>
             </div>
+            <div class="cs-vis cs-chat" aria-hidden="true"><p class="m m1 u">Quiero denunciar un siniestro.</p><p class="m m2 b">Te guío paso a paso, a cualquier hora.</p></div>
             <h3>Atención automatizada para gestiones de pólizas</h3>
             <div class="cs-block"><b>Problema</b>
               <p>La gestión de siniestros y consultas de pólizas dependía enteramente de la disponibilidad de agentes
@@ -862,10 +856,6 @@
             <div class="cs-block"><b>Solución</b>
               <p><strong>VoiceBot con IA</strong> para primer aviso de siniestro, consulta de estado de pólizas y
                 derivación a un agente cuando corresponde.</p>
-            </div>
-            <div class="cs-block cs-quote"><b>Testimonio</b>
-              <p>«Nuestros asegurados hacen la gestión inicial de un siniestro en cualquier horario, sin esperar a que
-                abra la oficina.»</p>
             </div>
           </article>
         </div>
@@ -960,7 +950,7 @@
           <details class="faq-item" open>
             <summary><span>¿En qué países operan?</span><i class="chev"></i></summary>
             <div class="faq-a">
-              <p>Operamos en Argentina, Chile, Bolivia, Perú, USA y resto de LATAM, con soporte técnico local en cada
+              <p>Operamos en Argentina, Perú y Chile. En todos los casos el soporte es 24/7 y lo brinda nuestro equipo en Argentina, acompañando cada
                 implementación.</p>
             </div>
           </details>
@@ -974,38 +964,17 @@
           <details class="faq-item">
             <summary><span>¿Incluye soporte post-implementación?</span><i class="chev"></i></summary>
             <div class="faq-a">
-              <p>Sí. Todos nuestros clientes cuentan con soporte local en Argentina. No trabajamos con soporte offshore
+              <p>Sí. El soporte es 24/7 para todas las soluciones y lo brinda nuestro equipo en Argentina, con atención a clientes de todos los países donde operamos. No trabajamos con soporte offshore
                 ni tercerizado.</p>
             </div>
           </details>
           <details class="faq-item">
             <summary><span>¿Cuánto tarda una implementación típica?</span><i class="chev"></i></summary>
             <div class="faq-a">
-              <p>Depende de la solución: entre 2 y 6 semanas para Telefonía IP y Contact Center, y entre 30 y 75 días
-                hábiles para Omnicanalidad y VoiceBot según la complejidad de las integraciones. Te damos un plazo
+              <p>Depende de la solución: entre 2 y 6 semanas para Telefonía IP y Contact Center, y entre 6 y 15 semanas para Omnicanalidad y VoiceBot según la complejidad de las integraciones. Te damos un plazo
                 exacto después del relevamiento inicial.</p>
             </div>
           </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ BANDA CTA ============ -->
-    <section class="cta-band">
-      <div class="wrap">
-        <div class="cta-panel">
-          <span class="eyebrow">Empecemos hoy</span>
-          <h2>Que cada conversación cuente.</h2>
-          <p>Contanos sobre tu operación y diseñamos una solución a tu medida.</p>
-          <div class="cta-actions">
-            <a href="#contacto" class="btn btn-dark btn-lg">Contactar ventas
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a href="tel:+541168416550" class="btn btn-outline-dark btn-lg">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-              (011) 6841-6550
-            </a>
-          </div>
         </div>
       </div>
     </section>
@@ -1016,7 +985,7 @@
         <div class="contact-panel">
           <div class="contact-info">
             <span class="eyebrow">Hablemos</span>
-            <h2>Contanos qué necesitás resolver.</h2>
+            <h2>Que cada conversación cuente.</h2>
             <p>Contanos el desafío de comunicación de tu organización y te armamos una propuesta a medida. Sin
               compromiso.</p>
             <div class="contact-list">
@@ -1099,8 +1068,7 @@
           </a>
           <p>Comunicaciones unificadas, conversaciones inteligentes. Soluciones de omnicanalidad, telefonía corporativa
             e IA conversacional.</p>
-          <p style="margin-top:-4px;font-weight:600">Operamos en Argentina, Chile, Bolivia, Perú,
-            USA y resto de LATAM.</p>
+          <p style="margin-top:-4px;font-weight:600">Operamos en Argentina, Perú y Chile.</p>
         </div>
         <div class="foot-col">
           <h5>Soluciones</h5>
@@ -1134,7 +1102,7 @@
       </div>
       <div class="foot-bottom">
         <span>© 2026 GrupoCESA — Empresa argentina de comunicaciones unificadas e IA conversacional. Operamos en
-          Argentina, Chile, Bolivia, Perú, USA y resto de LATAM. &#9670; Diamond Partner Yeastar. Todos los derechos
+          Argentina, Perú y Chile. &#9670; Diamond Partner Yeastar. Todos los derechos
           reservados.</span>
         <div class="foot-social">
           <a href="https://www.linkedin.com/company/grupocesa" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor">
@@ -1178,32 +1146,6 @@
           inputOrigen.value = origen;
         }
       })();
-
-      var logos = [
-        'obsba-logo.png', 'grupo-marquez-logo.png',
-        'imat-logo.svg', 'bna-logo.png', 'mas_vida_logo.png', 'ineba-logo.png',
-        'toribio-achaval-logo.png', 'UIA-LOGO.png', 'poen-logo.png', 'bremen-logo.png',
-        'favaloro-logo.png', 'sheraton-pilar-logo.png', 'ICBA-logo.png',
-        'junta-seguridad-en-el-transporte-logo.png', 'ReinosCeramicos-logo.png',
-        'cdu-logo.png', 'autopistas-del-sol-logo.png', 'autopistas-del-oeste-logo.png'
-        , 'Pan_American_Energy_logo.svg.png', 'Dexter-logo.png'
-      ];
-      var track = document.getElementById('logoTrack');
-      if (track) {
-        var html = '';
-        for (var d = 0; d < 2; d++) {
-          for (var i = 0; i < logos.length; i++) {
-            var isXl = ['sheraton-pilar-logo.png', 'ICBA-logo.png'].includes(logos[i]);
-            var isLg = ['favaloro-logo.png'].includes(logos[i]);
-            var isOspjn = logos[i] === 'obra-social-ospjn-logo.png' || logos[i] === 'bna-logo.png' || logos[i] === 'bremen-logo.png' || logos[i] === 'Dexter-logo.png' || logos[i] === 'autopistas-del-oeste-logo.png' || logos[i] === "autopistas-del-sol-logo.png" || logos[i] === "mas_vida_logo.png" || logos[i] === "UIA-LOGO.png" || logos[i] === "ineba-logo.png";
-            var h = isXl ? '120px' : (isLg ? '64px' : '44px');
-            var mw = isXl ? '230px' : (isLg ? '150px' : '120px');
-            var t = isOspjn ? 'transform: scale(2.2);' : '';
-            html += '<div class="logo-item"><img src="assets/logos/' + logos[i] + '" alt="" loading="lazy" style="height:' + h + ';width:auto;max-width:' + mw + ';object-fit:contain;' + t + '"></div>';
-          }
-        }
-        track.innerHTML = html;
-      }
 
       var wave = document.getElementById('wave');
       if (wave) { var bars = ''; for (var w = 0; w < 40; w++) { var h = 14 + Math.round(Math.abs(Math.sin(w * 0.7)) * 46); bars += '<i style="height:' + h + 'px;animation-delay:' + (w * 0.05).toFixed(2) + 's"></i>'; } wave.innerHTML = bars; }
@@ -1398,20 +1340,10 @@
 
   </script>
 
-  <!-- HiBot Chat Widget -->
-  <script>
-    if (window.ENV && window.ENV.CHAT_CHANNEL_ID) {
-      var s = document.createElement('script');
-      s.defer = true;
-      s.src = "https://livechat.hibot.us/hibot-chat.min.js";
-      s.setAttribute('data-channel', window.ENV.CHAT_CHANNEL_ID);
-      s.id = "livechat";
-      document.body.appendChild(s);
-    }
-  </script>
-
+  <script src="assets/motion.js" defer></script>
   <script src="assets/hero-carousel.js" defer></script>
   <script src="assets/testimonials.js" defer></script>
+  <script src="assets/wa-float.js" defer></script>
 </body>
 
 </html>

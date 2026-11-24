@@ -241,18 +241,7 @@ if (window.ENV && window.ENV.GTM_ID) {
   </script>
 
 
-<!-- HiBot Chat Widget -->
-<script>
-if (window.ENV && window.ENV.CHAT_CHANNEL_ID) {
-  var s = document.createElement('script');
-  s.defer = true;
-  s.src = "https://livechat.hibot.us/hibot-chat.min.js";
-  s.setAttribute('data-channel', window.ENV.CHAT_CHANNEL_ID);
-  s.id = "livechat";
-  document.body.appendChild(s);
-}
-</script>
-
+  <script src="../assets/wa-float.js" defer></script>
 </body>
 
 </html>
