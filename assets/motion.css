@@ -311,3 +311,15 @@
   #alianzas .sec-media.is-wide { grid-column: 1; }
   #alianzas .sec-head { grid-column: 2; }
 }
+
+/* Revisión 15/12 · animaciones de los casos con menos verde */
+.cs-chat .b { background: var(--ink-2, #23282D); }
+.cs-dash,
+.cs-voice { background: linear-gradient(160deg, #23282D, #15181B); }
+.cs-dash .bars i { background: #4A525B; }
+.cs-dash .bars i:nth-child(n+5) { background: #8A939C; }
+.cs-dash .bars i:last-child { background: var(--green-400); }
+.cs-voice .wavebars i { background: #C9CFD6; }
+.cs-net line { stroke: #8A939C; }
+.cs-net .core { fill: var(--ink-2, #23282D); }
+.cs-net .chip { stroke: #8A939C; }

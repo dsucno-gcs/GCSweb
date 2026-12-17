@@ -135,3 +135,9 @@
 /* related */
 .related{padding:10px 0 80px}
 .related h2{font-size:24px;margin-bottom:24px}
+
+/* ---------- Portadas del blog ---------- */
+.post-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
+.post-card:hover .post-thumb img{transform:scale(1.04)}
+.blog-feat .ft-art{overflow:hidden}
+.blog-feat .ft-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:18% 50%}

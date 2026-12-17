@@ -5885,3 +5885,160 @@ header.sub-header {
     flex-basis: 100%
   }
 }
+
+/* ============================================================
+   Revisión 15/12 · menos verde, logos y capturas
+   El verde queda para botones y acentos; fondos y textos a grises.
+   ============================================================ */
+:root {
+  --bg: #F7F7F8;
+  --bg-2: #EEEFF1;
+  --surface-2: #F3F4F5;
+  --surface-3: #E6E8EB;
+  --mint: #EEF0F2;
+  --ink: #15181B;
+  --ink-2: #23282D;
+  --border: rgba(21, 24, 27, .10);
+  --border-strong: rgba(21, 24, 27, .20);
+  --text: #15181B;
+  --text-dim: #474D54;
+  --text-mute: #666D75;
+}
+
+.stats-band {
+  background: var(--ink);
+  border: 0
+}
+
+.stats-grid b,
+.stats-grid b * {
+  color: #fff
+}
+
+.stats-grid span {
+  color: rgba(255, 255, 255, .72)
+}
+
+.stats-grid>div {
+  border-left-color: rgba(255, 255, 255, .14)
+}
+
+.cs-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 56px;
+  margin-bottom: 10px;
+  overflow: hidden
+}
+
+.cs-logo img {
+  height: 40px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain
+}
+
+.cs-logo img.zoom {
+  transform: scale(1.6)
+}
+
+.cs-logo img.alto {
+  height: 54px
+}
+
+.cs-logo img.ancho {
+  height: 32px
+}
+
+.tc-logo img.wide {
+  height: 46px
+}
+
+.ph-badge {
+  display: block;
+  margin-bottom: 16px
+}
+
+.shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px
+}
+
+.shot {
+  margin: 0
+}
+
+.shot-wide {
+  grid-column: 1 / -1
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow)
+}
+
+.shot figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--text-dim)
+}
+
+@media (max-width: 760px) {
+  .shots {
+    grid-template-columns: 1fr
+  }
+}
+
+/* Botones: verde más profundo */
+.btn-primary,
+.aris .btn-primary {
+  background: var(--green-700);
+  color: #fff
+}
+
+.btn-primary:hover,
+.aris .btn-primary:hover {
+  background: var(--green-800);
+  color: #fff;
+  box-shadow: 0 12px 26px -16px rgba(21, 24, 27, .5)
+}
+
+/* Animaciones del hero: grises, el verde solo marca */
+.omni-lines line,
+.omni .omni-lines path {
+  stroke: rgba(21, 24, 27, .22)
+}
+
+.hub .hi {
+  box-shadow: 0 0 0 14px rgba(21, 24, 27, .07), 0 0 0 30px rgba(21, 24, 27, .035)
+}
+
+.hub .hi::after {
+  border-color: rgba(21, 24, 27, .22)
+}
+
+.node .ni,
+.routes .av,
+.routes .ra {
+  color: var(--ink)
+}
+
+.cc-wave i {
+  background: #8A939C
+}
+
+.cc-chat .u {
+  background: var(--surface-3);
+  color: var(--text)
+}
+
+.cc-chat .b {
+  background: var(--ink-2);
+  color: #fff
+}
