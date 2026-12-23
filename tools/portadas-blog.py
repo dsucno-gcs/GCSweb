@@ -1,6 +1,6 @@
 """Genera las portadas del blog (1200x600) y las enlaza en blog/index.html.
 
-Volver a correr cuando lleguen las capturas de Kolia y Yeastar: basta cambiar PORTADAS.
+Para cambiar una portada, editar PORTADAS y volver a correr.
 """
 import sys
 from pathlib import Path
@@ -57,15 +57,6 @@ def texto_centrado(d, y, texto, fnt, color):
     d.text(((W - d.textlength(texto, font=fnt)) / 2, y), texto, font=fnt, fill=color)
 
 
-def kolia():
-    base = fondo()
-    d = ImageDraw.Draw(base)
-    texto_centrado(d, 190, "Kolia", font("segoeuib.ttf", 150), (255, 255, 255))
-    d.rounded_rectangle((540, 385, 660, 393), 4, fill=GREEN)
-    texto_centrado(d, 415, "Omnicanalidad, desarrollada por GrupoCESA", font("segoeui.ttf", 32), (200, 206, 212))
-    return base
-
-
 def yeastar():
     base = fondo()
     d = ImageDraw.Draw(base)
@@ -89,7 +80,8 @@ PORTADAS = {
                                   "Panel de ARIS: duración promedio y minutos consumidos"),
     "mejores-voicebots-argentina-2026": (lambda: con_captura("aris-metricas.webp", (216, 55, 1600, 525), 1000),
                                          "Panel de métricas de llamadas de ARIS"),
-    "omnicanalidad-con-ia": (kolia, "Kolia, plataforma de omnicanalidad de GrupoCESA"),
+    "omnicanalidad-con-ia": (lambda: con_captura("kolia-consola.webp", (60, 47, 1339, 730), 960),
+                             "Consola de Kolia: bandeja de entrada y conversación de WhatsApp"),
     "telefonia-ip-yeastar-argentina": (yeastar, "Yeastar Diamond Partner"),
 }
 

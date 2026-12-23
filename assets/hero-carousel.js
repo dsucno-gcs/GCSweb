@@ -8,7 +8,7 @@
   var pauseBtn = document.querySelector('.omni-pause');
   var box = stage.parentNode;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var i = 0, timer = null, paused = false, hover = false;
+  var i = 0, timer = null, paused = false, hover = false, over = false, holds = 0;
 
   function show(n) {
     i = (n + slides.length) % slides.length;
@@ -18,11 +18,14 @@
       if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
     });
   }
-  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+  /* las escenas con data-dur (capturas de pantalla) duran más y se frenan con el mouse encima, para poder leerlas */
+  function dur() { var d = parseInt(slides[i].getAttribute('data-dur'), 10); return d || 5000; }
   function start() {
     stop();
-    if (paused || hover || reduce || document.hidden) return;
-    timer = setInterval(function () { show(i + 1); }, 5000);
+    var hoverHold = over && slides[i].hasAttribute('data-dur');
+    if (paused || hover || hoverHold || holds || reduce || document.hidden) return;
+    timer = setTimeout(function () { show(i + 1); start(); }, dur());
   }
   function setPaused(p) {
     paused = p;
@@ -40,6 +43,11 @@
     if (e.target.matches && e.target.matches(':focus-visible')) { hover = true; stop(); }
   });
   box.addEventListener('focusout', function () { hover = false; start(); });
+  box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { over = true; start(); } });
+  box.addEventListener('pointerleave', function () { over = false; start(); });
+  /* otros scripts (visor de capturas) pueden frenar y soltar la rotación */
+  document.addEventListener('omni-hold', function () { holds++; stop(); });
+  document.addEventListener('omni-release', function () { holds = Math.max(0, holds - 1); start(); });
   document.addEventListener('visibilitychange', start);
   start();
 })();

@@ -141,3 +141,7 @@
 .post-card:hover .post-thumb img{transform:scale(1.04)}
 .blog-feat .ft-art{overflow:hidden}
 .blog-feat .ft-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:18% 50%}
+
+/* «Seguí leyendo»: son dos tarjetas, ocupan todo el ancho y la portada se ve entera */
+@media (min-width: 700px) { .related .blog-grid { grid-template-columns: 1fr 1fr } }
+.related .post-thumb { height: auto; aspect-ratio: 2 / 1 }
