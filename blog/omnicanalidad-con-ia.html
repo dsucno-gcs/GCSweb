@@ -1,6 +1,6 @@
 ﻿<!DOCTYPE html>
 <html lang="es-AR">
-<script>!function () { var t = localStorage.getItem("gcesa-theme") || "signal"; document.documentElement.setAttribute("data-variant", t) }();</script>
+<script>document.documentElement.setAttribute("data-variant", "signal")</script>
 
 <head>  <!-- Archivo de Variables de Entorno -->
   <script src="../env-config.js"></script>
@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../subpage.css">
@@ -84,10 +84,8 @@
 
 
 
-  <div class="bg-grid" aria-hidden="true"></div>
 
   <header class="site-header" id="header">
-    <header class="site-header" id="header">
       <div class="wrap nav">
         <a class="brand" href="../index.html#top" aria-label="GrupoCESA inicio">
           <svg class="logo-ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
@@ -101,7 +99,6 @@
         </a>
         <div class="nav-right" style="display:flex;align-items:center;gap:32px;">
           <nav class="nav-links" aria-label="Principal">
-            <a href="../index.html#top">Inicio</a>
             <div class="nav-dropdown">
               <a href="../index.html#soluciones">Soluciones <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -123,12 +120,6 @@
           </nav>
           <div class="nav-cta">
             <a href="../index.html#contacto" class="btn btn-primary">Contactar ventas</a>
-            <button id="theme-toggle" class="btn btn-ghost"
-              style="padding:10px;border-radius:50%;display:flex;align-items:center;justify-content:center;width:42px;height:42px;margin-left:8px"
-              aria-label="Cambiar tema"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg></button>
           </div>
         </div>
       </div>
@@ -246,11 +237,7 @@
           <h2>Seguí leyendo</h2>
           <div class="blog-grid">
             <article class="post-card">
-              <a href="voicebot-vs-chatbot.html" class="post-thumb g1" aria-label="Voicebot vs chatbot"><svg
-                  viewBox="0 0 24 24">
-                  <rect x="3" y="5" width="18" height="13" rx="3" />
-                  <path d="M8 10h.01M12 10h.01M16 10h.01M9 18l-2 3" stroke-linecap="round" />
-                </svg></a>
+              <a href="voicebot-vs-chatbot.html" class="post-thumb g1" aria-label="Voicebot vs chatbot"><img src="../assets/blog/voicebot-vs-chatbot.webp" alt="Panel de ARIS: base de conocimiento del agente" width="1200" height="600" loading="lazy"></a>
               <div class="post-body"><span class="post-cat">Comparativa</span>
                 <h3><a href="voicebot-vs-chatbot.html">Voicebot vs. chatbot vs. agente de IA</a></h3>
                 <p>Cómo elegir.</p>
@@ -258,11 +245,7 @@
               </div>
             </article>
             <article class="post-card">
-              <a href="telefonia-ip-yeastar-argentina.html" class="post-thumb g2" aria-label="Telefonía IP Yeastar"><svg
-                  viewBox="0 0 24 24">
-                  <path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                </svg></a>
+              <a href="telefonia-ip-yeastar-argentina.html" class="post-thumb g2" aria-label="Telefonía IP Yeastar"><img src="../assets/blog/telefonia-ip-yeastar-argentina.webp" alt="Yeastar Diamond Partner" width="1200" height="600" loading="lazy"></a>
               <div class="post-body"><span class="post-cat">Telefonía IP</span>
                 <h3><a href="telefonia-ip-yeastar-argentina.html">Telefonía IP con Yeastar para empresas</a></h3>
                 <p>Guía 2026.</p>
@@ -386,41 +369,8 @@
 
     </script>
 
-    <!-- theme-toggle script -->
-    <script>
-      (function () {
-        const btn = document.getElementById('theme-toggle');
-        if (btn) {
-          const moonIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
-          const sunIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
 
-          // Set initial icon
-          const currentVariant = document.documentElement.getAttribute('data-variant');
-          btn.innerHTML = currentVariant === 'aurora' ? sunIcon : moonIcon;
-
-          btn.addEventListener('click', () => {
-            const isDark = document.documentElement.getAttribute('data-variant') === 'aurora';
-            const newTheme = isDark ? 'signal' : 'aurora';
-            document.documentElement.setAttribute('data-variant', newTheme);
-            localStorage.setItem('gcesa-theme', newTheme);
-            btn.innerHTML = isDark ? moonIcon : sunIcon;
-          });
-        }
-      })();
-    </script>
-
-    <!-- HiBot Chat Widget -->
-    <script>
-      if (window.ENV && window.ENV.CHAT_CHANNEL_ID) {
-        var s = document.createElement('script');
-        s.defer = true;
-        s.src = "https://livechat.hibot.us/hibot-chat.min.js";
-        s.setAttribute('data-channel', window.ENV.CHAT_CHANNEL_ID);
-        s.id = "livechat";
-        document.body.appendChild(s);
-      }
-    </script>
-
+  <script src="../assets/wa-float.js" defer></script>
 </body>
 
 </html>

@@ -1,0 +1,9 @@
+{
+  "name": "gcsweb-video",
+  "private": true,
+  "type": "module",
+  "description": "Render de escenas HTML animadas a mp4/webm para la web de GrupoCESA",
+  "dependencies": {
+    "playwright-core": "1.49.1"
+  }
+}

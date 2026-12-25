@@ -54,3 +54,4 @@ Si utilizas VS Code, la forma más sencilla es instalar la extensión **Live Ser
 - `styles.css`: Hoja de estilos principal.
 - `build-env.js`: Script de construcción de variables de entorno.
 - `.env`: Archivo de configuración (NO subir secretos aquí).
+<!-- Redeploy de GitHub Pages: 2026-12-24 -->

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Escena: omnicanalidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-400:#2BD97D; --green-500:#10B85F; --green-700:#0A7D43;
+    --bg:#FAF7F2; --bg-2:#F3EEE5; --surface:#fff; --ink:#14201A;
+    --text:#1D1B17; --dim:#4F4A42; --mute:#6B645A;
+    --border:rgba(52,40,24,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1280px;height:720px;overflow:hidden;background:var(--bg);font-family:'Manrope',system-ui,sans-serif;color:var(--text)}
+  #stage{position:relative;width:1280px;height:720px;overflow:hidden;
+    background:
+      radial-gradient(900px 520px at 50% 42%, rgba(43,217,125,.13), transparent 70%),
+      linear-gradient(180deg,var(--bg),var(--bg-2));}
+  /* anillos del hub */
+  .ring{position:absolute;left:640px;top:330px;border-radius:50%;border:1.5px solid rgba(16,184,95,.35);transform:translate(-50%,-50%)}
+  svg.lines{position:absolute;inset:0;width:1280px;height:720px}
+  svg.lines line{stroke:rgba(10,125,67,.28);stroke-width:2;stroke-dasharray:6 8}
+  .node{position:absolute;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--surface);
+    border:1px solid var(--border);box-shadow:0 14px 30px -16px rgba(52,40,24,.45);display:grid;place-items:center;color:var(--green-700)}
+  .node svg{width:38px;height:38px}
+  .nlabel{position:absolute;font:600 15px 'Sora';color:var(--dim);transform:translateX(-50%);white-space:nowrap}
+  .hub{position:absolute;left:640px;top:330px;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;
+    background:linear-gradient(145deg,#fff,#EAF8F0);border:2px solid rgba(16,184,95,.5);
+    box-shadow:0 30px 60px -28px rgba(10,125,67,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+  .hub svg{width:56px;height:56px;color:var(--green-700)}
+  .hub b{font:700 17px 'Sora';color:var(--ink);line-height:1.15}
+  .count{position:absolute;right:-6px;top:6px;min-width:44px;height:44px;border-radius:22px;background:var(--green-700);color:#fff;
+    font:700 20px 'Sora';display:grid;place-items:center;padding:0 12px;box-shadow:0 8px 18px -8px rgba(10,125,67,.8)}
+  .bub{position:absolute;width:262px;padding:12px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--border);
+    box-shadow:0 18px 36px -22px rgba(52,40,24,.5);font:600 16px/1.35 'Manrope';color:var(--text)}
+  .bub em{display:block;font:500 12px 'JetBrains Mono';letter-spacing:.06em;text-transform:uppercase;color:var(--green-700);font-style:normal;margin-bottom:4px}
+  .pkt{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--green-400);box-shadow:0 0 0 6px rgba(43,217,125,.25),0 0 24px rgba(43,217,125,.8)}
+  .ai{position:absolute;left:640px;top:512px;width:440px;margin-left:-220px;padding:18px 22px;border-radius:20px;background:var(--ink);color:#fff;
+    box-shadow:0 34px 60px -30px rgba(20,32,26,.8)}
+  .ai .who{display:flex;align-items:center;gap:10px;font:500 12px 'JetBrains Mono';letter-spacing:.08em;text-transform:uppercase;color:var(--green-400);margin-bottom:8px}
+  .ai .who i{width:10px;height:10px;border-radius:50%;background:var(--green-400);box-shadow:0 0 0 4px rgba(43,217,125,.25)}
+  .ai p{font:600 18px/1.4 'Manrope'}
+  .dots{display:flex;gap:6px;height:26px;align-items:center}
+  .dots span{width:9px;height:9px;border-radius:50%;background:var(--green-400)}
+  .chip{position:absolute;left:640px;top:632px;margin-left:-190px;width:380px;padding:12px 20px;border-radius:999px;background:var(--green-700);color:#fff;
+    font:700 16px 'Sora';text-align:center;box-shadow:0 18px 34px -18px rgba(10,125,67,.9)}
+  .foot{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:500 12px 'JetBrains Mono';letter-spacing:.08em;color:var(--mute)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="ring" style="width:300px;height:300px"></div>
+  <div class="ring" style="width:420px;height:420px;opacity:.5"></div>
+  <svg class="lines" viewBox="0 0 1280 720" id="lines"></svg>
+  <div id="nodes"></div>
+  <div class="hub" id="hub">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2.6-7.2A1.5 1.5 0 0 1 7 5h10a1.5 1.5 0 0 1 1.4.8L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/></svg>
+    <b>Bandeja<br>unificada</b>
+    <div class="count" id="count">0</div>
+  </div>
+  <div id="bubs"></div>
+  <div id="pkts"></div>
+  <div class="ai" id="ai"><div class="who"><i></i>Asistente con IA</div>
+    <div class="dots" id="dots"><span></span><span></span><span></span></div>
+    <p id="aitext" style="display:none">¡Hola! Te ofrezco turno el jueves a las 10:30. ¿Te lo confirmo?</p></div>
+  <div class="chip" id="chip">Derivado a un agente · Atención</div>
+  <div class="foot">VISTA ILUSTRATIVA · DATOS DE MUESTRA</div>
+</div>
+
+<script>
+window.DURATION = 12000;
+window.SIZE = [1280, 720];
+
+const HUB = [640, 330];
+const ico = {
+  wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.2-4.3A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.2c.3 2.6 2.7 5 5.4 5.4l1.3-1.3-2-1-.9.8c-1-.4-2-1.4-2.4-2.4l.8-.9-1-2z"/></svg>',
+  ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>',
+  tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
+  web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>',
+  ms:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-9 8.8c0 2.7 1.3 5 3.3 6.5V21l3-1.7c.9.2 1.8.4 2.7.4a9 9 0 0 0 0-18z"/><path d="M7 13.5l3.2-3.4 2.4 2.2 3.4-2.2-3.3 3.6-2.4-2.2z"/></svg>'
+};
+// nodos y burbujas (dy<0: burbuja sobre el nodo)
+const CH = [
+  {k:'wa',  n:'WhatsApp',  x:190,  y:150, bx:190,  by:208, t:'Hola, necesito reprogramar mi turno.'},
+  {k:'ig',  n:'Instagram', x:1090, y:130, bx:1090, by:188, t:'¿En qué estado está mi pedido?'},
+  {k:'mail',n:'Email',     x:1160, y:380, bx:1150, by:438, t:'Quisiera consultar mi factura.'},
+  {k:'tel', n:'Llamadas',  x:1000, y:600, bx:1000, by:480, t:'Llamada entrante · Soporte técnico'},
+  {k:'web', n:'Chat web',  x:280,  y:600, bx:280,  by:480, t:'¿Tienen cobertura en mi zona?'},
+  {k:'ms',  n:'Messenger', x:120,  y:380, bx:130,  by:438, t:'Quiero hacer un reclamo.'}
+];
+const lines = document.getElementById('lines');
+const nodes = document.getElementById('nodes');
+const bubs = document.getElementById('bubs');
+const pkts = document.getElementById('pkts');
+CH.forEach((c,i)=>{
+  lines.insertAdjacentHTML('beforeend',`<line x1="${HUB[0]}" y1="${HUB[1]}" x2="${c.x}" y2="${c.y}"/>`);
+  nodes.insertAdjacentHTML('beforeend',`<div class="node" id="n${i}" style="left:${c.x}px;top:${c.y}px">${ico[c.k]}</div><div class="nlabel" id="l${i}" style="left:${c.x}px;top:${c.y+52}px">${c.n}</div>`);
+  const below = c.by > c.y;
+  bubs.insertAdjacentHTML('beforeend',`<div class="bub" id="b${i}" style="left:${c.bx-131}px;top:${below? c.by+16 : c.by-16}px"><em>${c.n}</em>${c.t}</div>`);
+  pkts.insertAdjacentHTML('beforeend',`<div class="pkt" id="p${i}"></div>`);
+});
+
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const easeOut=p=>1-Math.pow(1-p,3);
+const easeInOut=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const $=id=>document.getElementById(id);
+const T = 12000;
+
+window.seek = function(t){
+  // fundido global: arranca y termina en blanco, así el bucle cierra sin salto
+  const master = Math.min(seg(t,0,500), 1-seg(t,11300,11900));
+  document.querySelectorAll('.ring, .hub, #nodes, #lines').forEach(e=>e.style.opacity = .0+master);
+  $('hub').style.transform = '';
+  let arrived = 0;
+  CH.forEach((c,i)=>{
+    const s = 700 + i*820;          // llegada del mensaje
+    const inP = easeOut(seg(t,s,s+380));
+    const outP = seg(t,s+1500,s+1900);
+    const b = $('b'+i);
+    b.style.opacity = inP*(1-outP);
+    b.style.transform = `translateY(${(1-inP)*14}px) scale(${.94+.06*inP})`;
+    // paquete hacia el hub
+    const m = easeInOut(seg(t,s+420,s+1150));
+    const p = $('p'+i);
+    p.style.left = (c.x + (HUB[0]-c.x)*m)+'px';
+    p.style.top  = (c.y + (HUB[1]-c.y)*m)+'px';
+    p.style.opacity = (m>0 && m<1)? 1 : 0;
+    if (t >= s+1150) arrived++;
+    // el nodo "late" cuando manda
+    const pulse = Math.sin(seg(t,s,s+700)*Math.PI);
+    $('n'+i).style.transform = `scale(${1+.12*pulse})`;
+  });
+  $('count').textContent = arrived;
+  $('count').style.opacity = master;
+  // pulso del hub en cada llegada
+  let hp = 0;
+  CH.forEach((c,i)=>{ const a = 700+i*820+1150; hp = Math.max(hp, Math.sin(seg(t,a,a+450)*Math.PI)); });
+  $('hub').style.transform = `scale(${1+.05*hp})`;
+
+  // respuesta de la IA
+  const aiIn = easeOut(seg(t,6900,7350)) * (1-seg(t,11300,11700));
+  const ai = $('ai');
+  ai.style.opacity = aiIn;
+  ai.style.transform = `translateY(${(1-aiIn)*24}px)`;
+  const typing = t < 7900;
+  $('dots').style.display = typing ? 'flex' : 'none';
+  $('aitext').style.display = typing ? 'none' : 'block';
+  [...$('dots').children].forEach((d,i)=>{ d.style.transform = `translateY(${-6*Math.max(0,Math.sin(t/160 - i*0.9))}px)`; });
+  const txt = 'Hola! Te ofrezco turno el jueves a las 10:30. Te lo confirmo?';
+  // derivación a un agente
+  const chipIn = easeOut(seg(t,9000,9450)) * (1-seg(t,11300,11700));
+  const chip = $('chip');
+  chip.style.opacity = chipIn;
+  chip.style.transform = `translateY(${(1-chipIn)*16}px) scale(${.95+.05*chipIn})`;
+};
+window.seek(0);
+</script>
+</body>
+</html>

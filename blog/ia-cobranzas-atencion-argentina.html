@@ -1,6 +1,6 @@
 ﻿<!DOCTYPE html>
 <html lang="es-AR">
-<script>!function () { var t = localStorage.getItem("gcesa-theme") || "signal"; document.documentElement.setAttribute("data-variant", t) }();</script>
+<script>document.documentElement.setAttribute("data-variant", "signal")</script>
 
 <head>  <!-- Archivo de Variables de Entorno -->
   <script src="../env-config.js"></script>
@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../subpage.css">
@@ -58,7 +58,7 @@
       "@type": "FAQPage",
       "mainEntity": [
         { "@type": "Question", "name": "¿Cómo ayuda la IA en cobranzas?", "acceptedAnswer": { "@type": "Answer", "text": "Un voicebot con IA realiza recordatorios de pago a escala, negocia planes según reglas definidas, registra promesas de pago y envía links de cobro, contactando a muchos deudores en simultáneo y de forma empática, sin saturar al equipo humano." } },
-        { "@type": "Question", "name": "¿La IA conversacional sirve para empresas argentinas?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Empresas argentinas de salud, banca, seguros, retail y servicios usan voicebots y agentes de IA con soporte local para reducir tiempos de espera, automatizar gestiones y mejorar la contactabilidad, integrándose con sus sistemas y telefonía existentes." } }
+        { "@type": "Question", "name": "¿La IA conversacional sirve para empresas argentinas?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Empresas argentinas de salud, banca, seguros, retail y servicios usan voicebots y agentes de IA con soporte 24/7 para reducir tiempos de espera, automatizar gestiones y mejorar la contactabilidad, integrándose con sus sistemas y telefonía existentes." } }
       ]
     }
   ]
@@ -83,10 +83,8 @@
 
 
 
-  <div class="bg-grid" aria-hidden="true"></div>
 
   <header class="site-header" id="header">
-    <header class="site-header" id="header">
       <div class="wrap nav">
         <a class="brand" href="../index.html#top" aria-label="GrupoCESA inicio">
           <svg class="logo-ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
@@ -100,7 +98,6 @@
         </a>
         <div class="nav-right" style="display:flex;align-items:center;gap:32px;">
           <nav class="nav-links" aria-label="Principal">
-            <a href="../index.html#top">Inicio</a>
             <div class="nav-dropdown">
               <a href="../index.html#soluciones">Soluciones <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -122,12 +119,6 @@
           </nav>
           <div class="nav-cta">
             <a href="../index.html#contacto" class="btn btn-primary">Contactar ventas</a>
-            <button id="theme-toggle" class="btn btn-ghost"
-              style="padding:10px;border-radius:50%;display:flex;align-items:center;justify-content:center;width:42px;height:42px;margin-left:8px"
-              aria-label="Cambiar tema"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg></button>
           </div>
         </div>
       </div>
@@ -157,7 +148,7 @@
               <strong>cobranzas</strong> (recordatorios y promesas de pago a escala), <strong>salud</strong> (turnos),
               <strong>fintech</strong> (saldos y validación), <strong>retail</strong> (posventa) y
               <strong>seguros</strong> (siniestros), reduciendo tiempos de espera y recuperando contactabilidad con
-              soporte local.
+              soporte 24/7.
             </p>
           </div>
 
@@ -201,11 +192,11 @@
               <ul>
                 <li>Cobranzas es el caso de uso de IA conversacional con mayor retorno inmediato.</li>
                 <li>Salud, fintech, retail y seguros ya operan con voicebots en Argentina.</li>
-                <li>La clave es integrar la IA con tus sistemas y telefonía, con soporte local.</li>
+                <li>La clave es integrar la IA con tus sistemas y telefonía, con soporte 24/7.</li>
               </ul>
             </div>
 
-            <h2>Por qué importa el "soporte local"</h2>
+            <h2>Por qué importa tener soporte en Argentina</h2>
             <p>Implementar IA conversacional no es solo encender un bot: requiere integrarlo con tu telefonía, tus
               sistemas y tus procesos, y ajustarlo con datos reales. Tener un equipo en Argentina —y respaldo de
               fabricantes como <strong>Yeastar</strong>, del que GrupoCESA es partner oficial— acelera el go-live y
@@ -250,11 +241,7 @@
           <h2>Seguí leyendo</h2>
           <div class="blog-grid">
             <article class="post-card">
-              <a href="que-es-un-voicebot.html" class="post-thumb g3" aria-label="Qué es un voicebot"><svg
-                  viewBox="0 0 24 24">
-                  <path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z" />
-                  <path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke-linecap="round" />
-                </svg></a>
+              <a href="que-es-un-voicebot.html" class="post-thumb g3" aria-label="Qué es un voicebot"><img src="../assets/blog/que-es-un-voicebot.webp" alt="Panel de ARIS: instrucciones de un agente de voz" width="1200" height="600" loading="lazy"></a>
               <div class="post-body"><span class="post-cat">Voicebot</span>
                 <h3><a href="que-es-un-voicebot.html">¿Qué es un voicebot y cómo funciona?</a></h3>
                 <p>La guía completa.</p>
@@ -262,11 +249,7 @@
               </div>
             </article>
             <article class="post-card">
-              <a href="voicebot-vs-chatbot.html" class="post-thumb g1" aria-label="Voicebot vs chatbot"><svg
-                  viewBox="0 0 24 24">
-                  <rect x="3" y="5" width="18" height="13" rx="3" />
-                  <path d="M8 10h.01M12 10h.01M16 10h.01M9 18l-2 3" stroke-linecap="round" />
-                </svg></a>
+              <a href="voicebot-vs-chatbot.html" class="post-thumb g1" aria-label="Voicebot vs chatbot"><img src="../assets/blog/voicebot-vs-chatbot.webp" alt="Panel de ARIS: base de conocimiento del agente" width="1200" height="600" loading="lazy"></a>
               <div class="post-body"><span class="post-cat">Comparativa</span>
                 <h3><a href="voicebot-vs-chatbot.html">Voicebot vs. chatbot vs. agente de IA</a></h3>
                 <p>Cómo elegir.</p>
@@ -390,41 +373,8 @@
 
     </script>
 
-    <!-- theme-toggle script -->
-    <script>
-      (function () {
-        const btn = document.getElementById('theme-toggle');
-        if (btn) {
-          const moonIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
-          const sunIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
 
-          // Set initial icon
-          const currentVariant = document.documentElement.getAttribute('data-variant');
-          btn.innerHTML = currentVariant === 'aurora' ? sunIcon : moonIcon;
-
-          btn.addEventListener('click', () => {
-            const isDark = document.documentElement.getAttribute('data-variant') === 'aurora';
-            const newTheme = isDark ? 'signal' : 'aurora';
-            document.documentElement.setAttribute('data-variant', newTheme);
-            localStorage.setItem('gcesa-theme', newTheme);
-            btn.innerHTML = isDark ? moonIcon : sunIcon;
-          });
-        }
-      })();
-    </script>
-
-    <!-- HiBot Chat Widget -->
-    <script>
-      if (window.ENV && window.ENV.CHAT_CHANNEL_ID) {
-        var s = document.createElement('script');
-        s.defer = true;
-        s.src = "https://livechat.hibot.us/hibot-chat.min.js";
-        s.setAttribute('data-channel', window.ENV.CHAT_CHANNEL_ID);
-        s.id = "livechat";
-        document.body.appendChild(s);
-      }
-    </script>
-
+  <script src="../assets/wa-float.js" defer></script>
 </body>
 
 </html>
